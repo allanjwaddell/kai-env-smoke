@@ -1,0 +1,9 @@
+# KAI environment-rails smoke stack — the permanent end-to-end probe for the
+# program-compose-selfhost dev-tier executor (kai-delivery-dev). One service, one
+# published port, no build step: if this cannot deploy, the rail is broken, not the app.
+services:
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "31080:80"
+    restart: unless-stopped
